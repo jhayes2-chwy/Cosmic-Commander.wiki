@@ -1,0 +1,2 @@
+# Overview
+In Project Cosmic Commander, players participate in a galactic race for colonization. Each player starts with a home planet under their control, with basic resource and unit production in place. They must build up cosmic fleets to colonize nearby planets and extend their domain. First player or alliance to control most of the planets wins. If a player loses control of their home planet and has no colony with the basic infrastructure in place, they are removed from the game.
