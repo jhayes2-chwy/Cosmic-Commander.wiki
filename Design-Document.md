@@ -13,9 +13,29 @@ In Project Cosmic Commander, players participate in a turn-based race for galact
 ### Turn-based Gameplay
 Players take turns. During a given turn, players may move ships, merge ships into fleets, remove ships from fleets, vote on coalition actions, initiate new research and/or construction projects, plan and execute multi-turn invasions, and capture planets.
 #### Movement
-Tiles may only be occupied by one player. Additionally, only one ship, fleet, or celestial body may exist in a given tile.
+Tiles may only be occupied by one player. Additionally, only one ship, fleet, or celestial body may exist in a given tile. All ships have a maximum number of movement points(MP) based on the speed of its class. MP is refreshed to maximum on the start of each turn. All tiles only cost one point to move *to*, but some tiles incur an additional cost when moving *from* them(ex. asteroid fields).
 
-All ships have a maximum number of movement points(MP) based on the speed of its class. MP is refreshed to maximum on the start of each turn. All tiles only cost one point to move *to*, but some tiles incur an additional cost when moving *from* them(ex. asteroid fields). Merging into ships into a fleet consumes 1 MP from each ship in the fleet. Once at least one ship is the fleet runs out of MP, that fleet cannot be expanded anymore until the next turn(Coalition fleets obey this rule on a per-player basis). A fleet's max MP is equal to the max MP of the slowest ship in it. However, a fleet's combat strength is equal to the combined strength of its ships, plus class-matchup bonuses, and only uses a single tile(Coalition fleets use one tile for each player).
+#### Fleet Operations
+Merging ships into a fleet consumes 1 MP from each ship in the fleet and the merging ship. Once at least one ship is the fleet runs out of MP, that fleet cannot be expanded anymore until the next turn(Coalition fleets obey this rule on a per-player basis). Ships can be removed from the fleet if they have enough MP to move in an adjacent tile, reagrdless of the Fleet's remaining MP. A fleet's max MP is equal to the max MP of the slowest ship in it, but a fleet's combat strength is equal to the combined strength of its ships, plus class-matchup bonuses, and only uses a single tile(Coalition fleets use one tile for each player).
+
+#### Coalition Operations
+Coalition Fleets: See Below
+Coalitions can vote to take a variety of actions:
+* Move a Coalition fleet
+* Invade/Defend/Guard a system with a Coalition fleet
+* Transfer ownership of one or more colonies(but not homeworlds) between coalition members, either temporarily or permanently
+* Transfer control of a colony(but not homeworlds) to the Coalition itself, this does not transfer *ownership* of the colony, but any actions taken by the colony must be approved by Coalition vote. The benefit of Coalition control of a colony is all members of the coalition will count as "owners" if the system is invaded. This prevents the colony from being usurped if there are coalition forces around it, even if the *actual* owner has lost all of his/her defenders.
+* Transfer control of a Coalition-controlled colony back it is owner.
+* Disband the coalition. If any colonies are controlled by the Coalition when it is disbanded, control is automatically given back to its owner
+
+#### Tech Tree & Progression
+See Below
+
+#### Invading Systems and Capturing Planets
+Enemy Systems can be invaded, its planets captured. If a single players owns *all* the planets in a system, that system is considered Wholly Controlled by the player. If ownership of system's planets are split between two or more players, that system is considered Contested, even if all of those players are part of the same coalition. A system with owned planets is not considered Controlled, even if the planets that are owned are all owned by one player; these systems are called Partially Controlled systems. Trading within partially controlled system is the  baseline speed for intra-system trading. Trading within Contested systems is 50% slower, while trading within Wholly Controlled systems is 50% faster.
+
+Capturing unowned planets require a colony ship to start a colony. To capture owned planets, the players must either conquer it or receive it via a coalition vote. To conquer a planet, the player defeat all nearby defenders and prevent any ships belonging by the colony's owner from entering a 2-tile radius around the planet it for 5 turns "to usurp control of the colony's government and defenses".
+
 
 ### Ship Classes
 Ranks Legend:
