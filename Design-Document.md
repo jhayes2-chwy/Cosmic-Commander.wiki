@@ -1,7 +1,9 @@
 # Overview
-In Project Cosmic Commander, players participate in a turn-based race for galactic colonization. Each player starts with a home planet under their control, with basic resource and unit production in place. They must build up cosmic fleets to colonize nearby planets and extend their domain. First player or alliance to control most of the planets in the galaxy wins. If a player loses control of their home planet and has no colonies with the basic infrastructure in place, they are defeated and their remaining colonies are transferred to the conqueror of the home planet.
+In Project Cosmic Commander, players participate in a turn-based race for galactic colonization.
 
-# Gameplay
+# Gameplay Summary
+Each player starts with a home planet under their control, with basic resource and unit production in place. They must build up cosmic fleets to colonize nearby planets and extend their domain. First player or coalition to control most of the planets in the galaxy wins. If a player loses control of their home planet and has no colonies with the basic infrastructure in place, they are defeated and their remaining colonies are transferred to the conqueror of the home planet.
+
 ## Game Mechanics
 * Turn-based gameplay
 * Class based system for ships
