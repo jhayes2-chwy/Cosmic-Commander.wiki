@@ -38,32 +38,58 @@ Capturing unowned planets require a colony ship to start a colony. To capture ow
 ### Ship Categories & Classes
 Ships fall into various **classes**, which in turn fall into a few **categories**. The ship categories are: Small Ships, Large Ships, & Support Ships.
 
-Small Ships are limited in scope to the System Layer. They are used for scouting systems, tactical maneuvers in battles, etc. They cannot move across the Galactic Layer on their own. Small Ships are comparatively cheap and should fight in swarms. Small Ships are constructed in squadrons.
+1. Small Ships are limited in scope to the System Layer. They are used for scouting systems, tactical maneuvers in battles, etc. They cannot move across the Galactic Layer on their own. Small Ships are comparatively cheap and should fight in swarms. Small Ships are constructed in squadrons.
 
-Large Ships are able to move across both the Galactic and System Layers. They have hangers for transporting Small Ships across the Galactic Layer, and are true powerhouses of battle. They are constructed individually, and are comparatively expensive.
+2. Large Ships are able to move across both the Galactic and System Layers. They have hangers for transporting Small Ships across the Galactic Layer, and are true powerhouses of battle. They are constructed individually, and are comparatively expensive.
 
-Support Ships are essentially Large Ships without hangers and combat abilities; thus are considered non-combatants. They have no defenses of their own and should be escorted when possible. Support Ships primarily include Engineering-class ships for repairing other ships and constructing **Cosmic Installations** (such as Jump Gates). Colony Ships are also categorized as Support Ships.
+3. Support Ships are essentially Large Ships without hangers and combat abilities; thus are considered non-combatants. They have no defenses of their own and should be escorted when possible. Support Ships primarily include Engineering-class ships for repairing other ships and constructing **Cosmic Installations** (such as Jump Gates). Colony Ships are also categorized as Support Ships.
 
-#### Class Comparison
-Ranks Legend:
-1. Best LoS, Fastest movement, Strongest combat strength, Largest Hanger
-2. Great LoS, Very Fast, Very Strong combat strength, Very Large hanger
-3. Good LoS, Fast movement, Strong combat strength, Large hanger
-4. Average LoS, Average movement, Average combat strength, Average hanger
-5. Poor LoS, Slow movement, Weak combat strength, Small hanger
-6. Very Poor LoS, Very Slow movement, Very Weak combat strength, Very Small hanger
-7. Worst LoS, Slowest movement, Non-combatant (No combat strength), No hanger
+#### Detailed Class Comparison
+Comparison of Classes' Relative Strengths and Weaknesses.
 
-* Scout -> Small Ship, Average LoS, Fastest movement, Very Weak combat strength, No hanger
-* Fighter -> Small Ship, Very Poor LoS, Very Fast movement, Weak combat strength, No hanger
-* Bomber -> Small Ship, Very Poor LoS, Average movement, Weak combat strength, No hanger
-* Frigate -> Small Ship, Poor LoS, Fast movement, Average combat strength, No hanger
-* Colony Ship -> Support Ship, Poor LoS, Slowest movement, Non-combatant, No hanger
-* Engineering Ship -> Support Ship, Poor LoS, Fast movement, Non-combatant, No hanger
-* Carrier -> Large Ship, Good LoS, Average movement, Weak combat strength, Largest Hanger
-* Cruiser -> Large Ship, Good LoS, Fast movement, Strong combat strength, Average hanger
-* Dreadnought -> Large Ship, Great LoS, Average movement, Very Strong combat Strength, Large hanger
-* Battleship -> Large Ship, Best LoS, Slow movement, Strongest combat Strength, Very Large hanger
+| **Class**           | **Category**             | **LoS**   | **Movement** | **Combat Strength** | **Hangar Size** |
+|:-------------------:|:------------------------:|:---------:|:------------:|:-------------------:|:---------------:|
+| Scout               | Small Ship               | Average   | Best         | Very Poor           | No Hangar       |
+| Bomber              | Small Ship               | Very Poor | Average      | Poor                | No Hangar       |
+| Fighter             | Small Ship               | Very Poor | Great        | Poor                | No Hangar       |
+| Frigate             | Small Ship               | Poor      | Good         | Average             | No Hangar       |
+| Carrier             | Large Ship               | Good      | Average      | Poor                | Best            |
+| Cruiser             | Large Ship               | Good      | Good         | Good                | Average         |
+| Dreadnought         | Large Ship               | Great     | Average      | Great               | Good            |
+| Battleship          | Large Ship               | Best      | Poor         | Best                | Great           |
+| Colony Ship         | Support Ship             | Poor      | Worst        | Non-Combatant       | No Hangar       |
+| Engineering Ship    | Support Ship             | Poor      | Good         | Non-Combatant       | No Hangar       |
+| Cosmic Installation | Synthetic Celestial Body | Best      | N/A          | Varies              | Varies          |
+
+##### Rank Adjective Key
+
+| **Numerical Rank** | **Generic Adjective** | **LoS Adjective** | **Movement Adjective** | **Combat Strength Adjective** | **Hangar Size Adjective** |
+|:------------------:|:---------------------:|:-----------------:|:----------------------:|:-----------------------------:|:-------------------------:|
+| 1                  | Best                  | Farthest          | Fastest                | Strongest                     | Largest                   |
+| 2                  | Great                 | Very Far          | Very Fast              | Very Strong                   | Very Large                |
+| 3                  | Good                  | Far               | Fast                   | Strong                        | Large                     |
+| 4                  | Average               | Average           | Average                | Average                       | Average                   |
+| 5                  | Poor                  | Short             | Slow                   | Weak                          | Small                     |
+| 6                  | Very Poor             | Very Short        | Very Slow              | Very Weak                     | Very Small                |
+| 7                  | Worst                 | Shortest          | Slowest                | Non-Combatant                 | No Hangar                 |
+
+
+
+##### Matchup Bonuses & Resistances
+Row attacking Column: empty cells show normal (1x) damage, N/A cells show total resistance (0x) damage.
+
+| Row Vs. Column      | Scout | Bomber | Fighter | Frigate | Carrier | Cruiser | Dreadnought | Battleship | Cosmic Installations |
+|:-------------------:|:-----:|:------:|:-------:|:-------:|:-------:|:-------:|:-----------:|:----------:|:--------------------:|
+| Scout               |       | 0.5x   | 0.5x    | 0.5x    | N/A     | N/A     | N/A         | N/A        | N/A                  |
+| Bomber              | N/A   | N/A    | N/A     | 0.5x    | 2x      | 2x      | 2x          | 2x         | 2x                   |
+| Fighter             | 1.5x  | 2x     | 1.5x    |         | 0.5x    | 0.5x    | 0.5x        | 0.5x       | 0.5x                 |
+| Frigate             | 1.5x  | 1.5x   |         |         |         |         | 0.5x        | 0.5x       | 1.5x                 |
+| Carrier             |       |        |         |         | 0.5x    | 0.5x    | N/A         | N/A        | N/A                  |
+| Cruiser             |       |        | 0.5x    |         | 1.5x    |         |             |            |                      |
+| Dreadnought         |       |        |         | 1.5x    | 1.5x    | 1.5x    |             |            |                      |
+| Battleship          |       |        |         | 1.5x    | 1.5x    | 1.5x    |             |            |                      |
+| Cosmic Installation |       | 1.5x   | 1.5x    |         | 1.5x    |         |             |            |                      |
+
 
 ### Coalition Fleets
 Players can combine their fleets into coalition fleets. All players in the coalition vote on any actions the combined fleet will do; whether traveling, invading, scouting, or disbanding, etc. a majority vote is needed for the coalition fleet to do anything. Votes are given mostly equally, but if one or more players have an especially large stake in the fleet(owns >25% of the fleet's ships or combined combat strength), they will be given additional votes.
