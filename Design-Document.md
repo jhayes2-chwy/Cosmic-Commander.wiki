@@ -30,7 +30,7 @@ For details on Coalition Fleets: See Below
 #### Tech Tree & Progression
 See Below
 #### Invading Systems and Capturing Planets
-Enemy Systems can be invaded, its planets captured. If a single players owns *all* the planets in a system, that system is considered Wholly Controlled by the player. If ownership of system's planets are split between two or more players, that system is considered Contested, even if all of those players are part of the same coalition. A system with owned planets is not considered Controlled, even if the planets that are owned are all owned by one player; these systems are called Partially Controlled systems. Trading within partially controlled system is the  baseline speed for intra-system trading. Trading within Contested systems is 50% slower, while trading within Wholly Controlled systems is 50% faster.
+Enemy Systems can be invaded, its planets captured. If a single players owns *all* the planets in a system, that system is considered to be under **Total Control** of the player. If ownership of system's planets are split between two or more players, that system is considered Contested, even if all of those players are part of the same coalition. A system with unowned planets is not considered Controlled, even if the planets that are owned are all owned by one player; these systems are called Partially Controlled systems. Trading within partially controlled system is the  baseline speed for intra-system trading. Trading within Contested systems is 50% slower, while trading within Wholly Controlled systems is 50% faster.
 
 Capturing unowned planets require a colony ship to start a colony. To capture owned planets, the players must either conquer it or receive it via a coalition vote. To conquer a planet, the player defeat all nearby defenders and prevent any ships belonging by the colony's owner from entering a 2-tile radius around the planet it for 5 turns "to usurp control of the colony's government and defenses".
 
@@ -43,24 +43,25 @@ Ranks Legend:
 4. Average LoS, Average movement, Average combat strength, Average hanger
 5. Poor LoS, Slow movement, Weak combat strength, Small hanger
 6. Very Poor LoS, Very Slow movement, Very Weak combat strength, Very Small hanger
-7. Worst LoS, Slowest movement, Weakest combat strength, No hanger
+7. Worst LoS, Slowest movement, Non-combatant (No combat strength), No hanger
 
-* Scout -> Average LoS, Fastest movement, Very Weak combat strength, No hanger
-* Colony Ship -> Worst LoS, Slowest movement, Weakest combat strength, Very Small hanger
+* Scout -> Great LoS, Fastest movement, Very Weak combat strength, No hanger
 * Cosmic Fighter -> Poor LoS, Very Fast movement, Weak combat strength, No hanger
+* Colony Ship -> Very Poor LoS, Slowest movement, Non-combatant, Very Small hanger
+* Support Ship -> Poor LoS, Fast movement, No combat Strength, No hanger
 * Cruiser -> Average LoS, Fast movement, Average combat strength, Average hanger
 * Battleship -> Good LoS, Average movement, Strong combat strength, Large hanger
 * Dreadnought -> Great LoS, Slow movement, Very Strong combat Strength, Very Large hanger
-* Capital Ship -> Best LoS, Very Slow movement, Strongest combat Strength, Largest hanger
+* Capital Ship -> Best LoS, Slow movement, Strongest combat Strength, Largest hanger
 
 ### Coalition Fleets
-Players can combine their fleets into coalition fleets. All players in the coalition vote on any actions the combined fleet will do; whether traveling, invading, scouting, or disbanding, etc. a majority vote is needed for the coalition fleet to do anything. Votes are given mostly equally, but if one or more players have an especially large stake in the fleet(owns >33% of the fleet's ships), they will be given additional votes.
+Players can combine their fleets into coalition fleets. All players in the coalition vote on any actions the combined fleet will do; whether traveling, invading, scouting, or disbanding, etc. a majority vote is needed for the coalition fleet to do anything. Votes are given mostly equally, but if one or more players have an especially large stake in the fleet(owns >25% of the fleet's ships or combined combat strength), they will be given additional votes.
 
 ### Progression
-Players start with a single planet(their homeworld or capital). By researching new technologies and expanding their facilities, players will be able to extend farther and farther beyond their neighboring planets and home system. Starting with an initial fleet of a scout and a one colony ship, players must colonize a nearby planet and begin their research.
+Players start with a single planet(their **homeworld** or capital). By researching new technologies and expanding their facilities, players will be able to extend farther and farther beyond their neighboring planets and home system. Starting with an initial fleet of a scout and a one colony ship, players must colonize a nearby planet and begin their research.
 
 ### Jump Gates
-Players can construct massive Jump Gates, to move entire fleets quickly over long distances. Players must either have an entry gate and an exit gate. Any gate can be an exit gate, as long as the player has line of sight to it, but gate entry is restricted to its owner and any coalitions the owner is part of. Gates can be captured like planets.
+Players can construct massive Jump Gates, to move entire fleets quickly over long distances. A Jump Gate is required at both the source and destination of a jump. To travel using Jump Gates, players must have LoS to both the source and destination gates. Any gate can be a destination gate, as long as the player has line of sight to it, but gates can only act as source for its owner and any coalitions the owner is part of. Gates can be captured like planets. Jump Gates are constructed by Support Ships.
 
 ### Dual-layer Map
 Dual-layer grid layout; System Layer (inner grid), Galactic Map Layer (outer grid).
