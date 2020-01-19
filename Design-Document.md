@@ -14,10 +14,13 @@ Each player starts with a home planet under their control, with basic resource a
 
 ### Turn-based Gameplay
 Players take turns. During a given turn, players may move ships, merge ships into fleets, remove ships from fleets, vote on coalition actions, initiate new research and/or construction projects, plan and execute multi-turn invasions, and capture planets.
+
 #### Movement
 Tiles may only be occupied by one player. Additionally, only one ship, fleet, or celestial body may exist in a given tile. All ships have a maximum number of movement points(MP) based on the speed of its class. MP is refreshed to maximum on the start of each turn. All tiles only cost one point to move *to*, but some tiles incur an additional cost when moving *from* them(ex. asteroid fields).
+
 #### Fleet Operations
 Merging ships into a fleet consumes 1 MP from each ship in the fleet and the merging ship. Once at least one ship is the fleet runs out of MP, that fleet cannot be expanded anymore until the next turn(Coalition fleets obey this rule on a per-player basis). Ships can be removed from the fleet if they have enough MP to move in an adjacent tile, regardless of the Fleet's remaining MP. A fleet's max MP is equal to the max MP of the slowest ship in it, but a fleet's combat strength is equal to the combined strength of its ships, plus class-matchup bonuses, and only uses a single tile(Coalition fleets use one tile for each player).
+
 #### Coalition Operations
 Coalitions can vote to take a variety of actions:
 * Move a Coalition fleet
@@ -26,9 +29,12 @@ Coalitions can vote to take a variety of actions:
 * Transfer control of a colony(but not homeworlds) to the Coalition itself, this does not transfer *ownership* of the colony, but any actions taken by the colony must be approved by Coalition vote. The benefit of Coalition control of a colony is all members of the coalition will count as "owners" if the system is invaded. This prevents the colony from being usurped if there are coalition forces around it, even if the *actual* owner has lost all of his/her defenders.
 * Transfer control of a Coalition-controlled colony back it is owner.
 * Disband the coalition. If any colonies are controlled by the Coalition when it is disbanded, control is automatically given back to its owner
-For details on Coalition Fleets: See Below
+
+For more details on Coalitions: See Below
+
 #### Tech Tree & Progression
 See Below
+
 #### Invading Systems and Capturing Planets
 Enemy Systems can be invaded, its planets captured. If a single players owns *all* the planets in a system, that system is considered to be under **Total Control** of the player. If ownership of system's planets are split between two or more players, that system is considered Contested, even if all of those players are part of the same coalition. A system with unowned planets is not considered Controlled, even if the planets that are owned are all owned by one player; these systems are called Partially Controlled systems. Trading within partially controlled system is the  baseline speed for intra-system trading. Trading within Contested systems is 50% slower, while trading within Wholly Controlled systems is 50% faster.
 
@@ -74,30 +80,61 @@ Comparison of Classes' Relative Strengths and Weaknesses.
 | 7                  | Worst                 | Shortest          | Slowest                | Non-Combatant                 | No Hangar                 |
 
 
-
 ##### Matchup Bonuses & Resistances
 Row attacking Column: empty cells show normal (1x) damage, N/A cells show total resistance (0x) damage.
 
-| Row Vs. Column      | Scout | Bomber | Fighter | Frigate | Carrier | Cruiser | Dreadnought | Battleship | Cosmic Installations |
+| Row Vs. Column      | Scout | Bomber | Fighter | Frigate | Carrier | Cruiser | Dreadnought | Battleship | Cosmic Installation |
 |:-------------------:|:-----:|:------:|:-------:|:-------:|:-------:|:-------:|:-----------:|:----------:|:--------------------:|
-| Scout               |       | 0.5x   | 0.5x    | 0.5x    | N/A     | N/A     | N/A         | N/A        | N/A                  |
-| Bomber              | N/A   | N/A    | N/A     | 0.5x    | 2x      | 2x      | 2x          | 2x         | 2x                   |
-| Fighter             | 1.5x  | 2x     | 1.5x    |         | 0.5x    | 0.5x    | 0.5x        | 0.5x       | 0.5x                 |
-| Frigate             | 1.5x  | 1.5x   |         |         |         |         | 0.5x        | 0.5x       | 1.5x                 |
-| Carrier             |       |        |         |         | 0.5x    | 0.5x    | N/A         | N/A        | N/A                  |
-| Cruiser             |       |        | 0.5x    |         | 1.5x    |         |             |            |                      |
-| Dreadnought         |       |        |         | 1.5x    | 1.5x    | 1.5x    |             |            |                      |
-| Battleship          |       |        |         | 1.5x    | 1.5x    | 1.5x    |             |            |                      |
-| Cosmic Installation |       | 1.5x   | 1.5x    |         | 1.5x    |         |             |            |                      |
+| Scout               |       | 0.5x   | 0.5x    | 0.5x    | N/A     | N/A     | N/A         | N/A        | N/A                 |
+| Bomber              | N/A   | N/A    | N/A     | 0.5x    | 2x      | 2x      | 2x          | 2x         | 2x                  |
+| Fighter             | 1.5x  | 2x     | 1.5x    |         | 0.5x    | 0.5x    | 0.5x        | 0.5x       | 0.5x                |
+| Frigate             | 1.5x  | 1.5x   |         |         |         |         | 0.5x        | 0.5x       | 1.5x                |
+| Carrier             |       |        |         |         | 0.5x    | 0.5x    | N/A         | N/A        | N/A                 |
+| Cruiser             |       |        | 0.5x    |         | 1.5x    |         |             |            |                     |
+| Dreadnought         |       |        |         | 1.5x    | 1.5x    | 1.5x    |             |            |                     |
+| Battleship          |       |        |         | 1.5x    | 1.5x    | 1.5x    |             |            |                     |
+| Cosmic Installation |       | 1.5x   | 1.5x    |         | 1.5x    |         |             |            |                     |
 
 
-### Coalition Fleets
-Players can combine their fleets into coalition fleets. All players in the coalition vote on any actions the combined fleet will do; whether traveling, invading, scouting, or disbanding, etc. a majority vote is needed for the coalition fleet to do anything. Votes are given mostly equally, but if one or more players have an especially large stake in the fleet(owns >25% of the fleet's ships or combined combat strength), they will be given additional votes.
+### Coalitions
+Coalitions are loose alliances between two or more players, called Coalition Members. Coalitions can transfer Colonies between Members, conduct diplomacy with and wage on other players and Coalitions. Importantly, Members can combine their fleets into Coalition Fleets; A Coalition can control multiple Coalition Fleets, and Members do not have to contribute to every Coalition Fleet.
+
+Any action taken by the Coalition (excluding Members adding/removing their ships to/from Coalition Fleets) must be decided on via vote. 
+
+#### Coalition Voting
+The number of votes a player has is decided by the following factors:
+A total of 50 votes are available _for each Coalition Fleet operated by the Coalition_, divided across the following categories:
+* Number of Small Ships contributed, as a percentage of the total number of Small Ships in the fleet
+* Total Combat Strength of contributed Small Ships, as a percentage of the total Combat Strength of the fleet's Small Ships
+* Number of Large Ships contributed, as a percentage of the total number of Large Ships in the fleet
+* Total Combat Strength of contributed Large Ships, as a percentage of the total Combat Strength of the fleet's Large Ships
+* Number of Support Ships contributed, as a percentage of the total number of Support Ships in the fleet
+
+The number of votes a player receives per category is as follows:
+        No  Contribution:  0 votes
+( 0%,  10%] Contribution:  1 vote
+(10%,  20%] Contribution:  2 votes
+(20%,  30%] Contribution:  3 votes
+(30%,  40%] Contribution:  4 votes
+(40%,  60%) Contribution:  5 votes
+[60%,  70%) Contribution:  6 votes
+[70%,  80%) Contribution:  7 votes
+[80%,  90%) Contribution:  8 votes
+[90%, 100%) Contribution:  9 votes
+      100%  Contribution: 10 votes
+Algorithm:
+`n_votes = contribution_percentage >= 50 ? floor(contribution_percentage / 10) : ceil(contribution_percentage / 10)`
+
+Additionally, a player receives an additional 2 votes for each category they have a 100% contribution (e.g. they are the only contributor in that category). Finally, each player in the Coalition receives a baseline of 1 vote for simply being the the coalition.
+
+#### Coalitions Fleets
+Members of a Coalition can combine their fleets into Coalition Fleets. All players in the Coalition vote on all actions the combined fleet will do; whether traveling, invading, scouting, or disbanding, etc. a majority vote is needed for the coalition fleet to do anything. In the event of a stalemate, a Coalition Fleet will do nothing unless the fleet is under attack. In that case, the fleet will fight to the death unless a vote to retreat wins a majority.
 
 ### Progression
 Players start with a single planet(their **homeworld** or capital). By researching new technologies and expanding their facilities, players will be able to extend farther and farther beyond their neighboring planets and home system. Starting with an initial fleet of a scout and a one colony ship, players must colonize a nearby planet and begin their research.
 
-### Jump Gates
+### Cosmic Installations
+#### Jump Gates
 Players can construct massive Jump Gates, to move entire fleets quickly over long distances. A Jump Gate is required at both the source and destination of a jump. To travel using Jump Gates, players must have LoS to both the source and destination gates. Any gate can be a destination gate, as long as the player has line of sight to it, but gates can only act as source for its owner and any coalitions the owner is part of. Gates can be captured like planets. Jump Gates are constructed by Engineering ships.
 
 ### Dual-layer Map
