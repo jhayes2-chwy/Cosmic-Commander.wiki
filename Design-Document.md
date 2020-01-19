@@ -17,7 +17,7 @@ Players take turns. During a given turn, players may move ships, merge ships int
 #### Movement
 Tiles may only be occupied by one player. Additionally, only one ship, fleet, or celestial body may exist in a given tile. All ships have a maximum number of movement points(MP) based on the speed of its class. MP is refreshed to maximum on the start of each turn. All tiles only cost one point to move *to*, but some tiles incur an additional cost when moving *from* them(ex. asteroid fields).
 #### Fleet Operations
-Merging ships into a fleet consumes 1 MP from each ship in the fleet and the merging ship. Once at least one ship is the fleet runs out of MP, that fleet cannot be expanded anymore until the next turn(Coalition fleets obey this rule on a per-player basis). Ships can be removed from the fleet if they have enough MP to move in an adjacent tile, reagrdless of the Fleet's remaining MP. A fleet's max MP is equal to the max MP of the slowest ship in it, but a fleet's combat strength is equal to the combined strength of its ships, plus class-matchup bonuses, and only uses a single tile(Coalition fleets use one tile for each player).
+Merging ships into a fleet consumes 1 MP from each ship in the fleet and the merging ship. Once at least one ship is the fleet runs out of MP, that fleet cannot be expanded anymore until the next turn(Coalition fleets obey this rule on a per-player basis). Ships can be removed from the fleet if they have enough MP to move in an adjacent tile, regardless of the Fleet's remaining MP. A fleet's max MP is equal to the max MP of the slowest ship in it, but a fleet's combat strength is equal to the combined strength of its ships, plus class-matchup bonuses, and only uses a single tile(Coalition fleets use one tile for each player).
 #### Coalition Operations
 Coalitions can vote to take a variety of actions:
 * Move a Coalition fleet
@@ -35,7 +35,16 @@ Enemy Systems can be invaded, its planets captured. If a single players owns *al
 Capturing unowned planets require a colony ship to start a colony. To capture owned planets, the players must either conquer it or receive it via a coalition vote. To conquer a planet, the player defeat all nearby defenders and prevent any ships belonging by the colony's owner from entering a 2-tile radius around the planet it for 5 turns "to usurp control of the colony's government and defenses".
 
 
-### Ship Classes
+### Ship Categories & Classes
+Ships fall into various **classes**, which in turn fall into a few **categories**. The ship categories are: Small Ships, Large Ships, & Support Ships.
+
+Small Ships are limited in scope to the System Layer. They are used for scouting systems, tactical maneuvers in battles, etc. They cannot move across the Galactic Layer on their own. Small Ships are comparatively cheap and should fight in swarms. Small Ships are constructed in squadrons.
+
+Large Ships are able to move across both the Galactic and System Layers. They have hangers for transporting Small Ships across the Galactic Layer, and are true powerhouses of battle. They are constructed individually, and are comparatively expensive.
+
+Support Ships are essentially Large Ships without hangers and combat abilities; thus are considered non-combatants. They have no defenses of their own and should be escorted when possible. Support Ships primarily include Engineering-class ships for repairing other ships and constructing **Cosmic Installations** (such as Jump Gates). Colony Ships are also categorized as Support Ships.
+
+#### Class Comparison
 Ranks Legend:
 1. Best LoS, Fastest movement, Strongest combat strength, Largest Hanger
 2. Great LoS, Very Fast, Very Strong combat strength, Very Large hanger
@@ -45,14 +54,16 @@ Ranks Legend:
 6. Very Poor LoS, Very Slow movement, Very Weak combat strength, Very Small hanger
 7. Worst LoS, Slowest movement, Non-combatant (No combat strength), No hanger
 
-* Scout -> Great LoS, Fastest movement, Very Weak combat strength, No hanger
-* Cosmic Fighter -> Poor LoS, Very Fast movement, Weak combat strength, No hanger
-* Colony Ship -> Very Poor LoS, Slowest movement, Non-combatant, Very Small hanger
-* Support Ship -> Poor LoS, Fast movement, No combat Strength, No hanger
-* Cruiser -> Average LoS, Fast movement, Average combat strength, Average hanger
-* Battleship -> Good LoS, Average movement, Strong combat strength, Large hanger
-* Dreadnought -> Great LoS, Slow movement, Very Strong combat Strength, Very Large hanger
-* Capital Ship -> Best LoS, Slow movement, Strongest combat Strength, Largest hanger
+* Scout -> Small Ship, Average LoS, Fastest movement, Very Weak combat strength, No hanger
+* Fighter -> Small Ship, Very Poor LoS, Very Fast movement, Weak combat strength, No hanger
+* Bomber -> Small Ship, Very Poor LoS, Average movement, Weak combat strength, No hanger
+* Frigate -> Small Ship, Poor LoS, Fast movement, Average combat strength, No hanger
+* Colony Ship -> Support Ship, Poor LoS, Slowest movement, Non-combatant, No hanger
+* Engineering Ship -> Support Ship, Poor LoS, Fast movement, Non-combatant, No hanger
+* Carrier -> Large Ship, Good LoS, Average movement, Weak combat strength, Largest Hanger
+* Cruiser -> Large Ship, Good LoS, Fast movement, Strong combat strength, Average hanger
+* Dreadnought -> Large Ship, Great LoS, Average movement, Very Strong combat Strength, Large hanger
+* Battleship -> Large Ship, Best LoS, Slow movement, Strongest combat Strength, Very Large hanger
 
 ### Coalition Fleets
 Players can combine their fleets into coalition fleets. All players in the coalition vote on any actions the combined fleet will do; whether traveling, invading, scouting, or disbanding, etc. a majority vote is needed for the coalition fleet to do anything. Votes are given mostly equally, but if one or more players have an especially large stake in the fleet(owns >25% of the fleet's ships or combined combat strength), they will be given additional votes.
@@ -61,7 +72,7 @@ Players can combine their fleets into coalition fleets. All players in the coali
 Players start with a single planet(their **homeworld** or capital). By researching new technologies and expanding their facilities, players will be able to extend farther and farther beyond their neighboring planets and home system. Starting with an initial fleet of a scout and a one colony ship, players must colonize a nearby planet and begin their research.
 
 ### Jump Gates
-Players can construct massive Jump Gates, to move entire fleets quickly over long distances. A Jump Gate is required at both the source and destination of a jump. To travel using Jump Gates, players must have LoS to both the source and destination gates. Any gate can be a destination gate, as long as the player has line of sight to it, but gates can only act as source for its owner and any coalitions the owner is part of. Gates can be captured like planets. Jump Gates are constructed by Support Ships.
+Players can construct massive Jump Gates, to move entire fleets quickly over long distances. A Jump Gate is required at both the source and destination of a jump. To travel using Jump Gates, players must have LoS to both the source and destination gates. Any gate can be a destination gate, as long as the player has line of sight to it, but gates can only act as source for its owner and any coalitions the owner is part of. Gates can be captured like planets. Jump Gates are constructed by Engineering ships.
 
 ### Dual-layer Map
 Dual-layer grid layout; System Layer (inner grid), Galactic Map Layer (outer grid).
