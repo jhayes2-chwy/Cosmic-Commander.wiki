@@ -1,8 +1,12 @@
-# Overview
+# Cosmic Commander
+
+## Overview
 In Project Cosmic Commander, players participate in a turn-based race for galactic colonization.
 
-# Gameplay Summary
+### Gameplay Summary
 Each player starts with a home planet under their control, with basic resource and unit production in place. They must build up cosmic fleets to colonize nearby planets and extend their domain. First player or coalition to control most of the planets in the galaxy wins. If a player loses control of their home planet and has no colonies with the basic infrastructure in place, they are defeated and their remaining colonies are transferred to the conqueror of the home planet.
+
+- - -
 
 ## Game Mechanics
 * Turn-based gameplay
@@ -11,6 +15,16 @@ Each player starts with a home planet under their control, with basic resource a
 * Progression -> Starting with rudimentary fleet construction capabilities and research the tech tree to build massive capital ships
 * Jump gates -> greatly reduces travel time, but there must be a gate at both the start and destination.
 * Dual-layer map -> Plan you grand invasions from the galactic view, and engage the enemy on the system view.
+
+### Dual-layer Map
+Dual-layer grid layout; System Layer (inner grid), Galactic Map Layer (outer grid).
+
+#### System Layer
+Map is zoomed in on one Galactic Map tile to show a single system of star(s) and its orbiting planet(s) or empty space. Planet colonization and management is done from this layer, as well as space combat. Due to the inherent movement and rotation in a solar system, this layer will not be a typical grid of polygons.
+
+#### Galactic Map Layer
+Map is a broad grid of systems, empty space, and cosmic fleets. Inter-system trade, Empire-scale management, and  inter-system cosmic fleet movement is conducted on this layer. Jump gates are built here as well.
+
 
 ### Turn-based Gameplay
 Players take turns. During a given turn, players may move ships, merge ships into fleets, remove ships from fleets, vote on coalition actions, initiate new research and/or construction projects, plan and execute multi-turn invasions, and capture planets.
@@ -67,7 +81,7 @@ Comparison of Classes' Relative Strengths and Weaknesses.
 | Engineering Ship    | Support Ship             | Poor      | Good         | Non-Combatant       | No Hangar       |
 | Cosmic Installation | Synthetic Celestial Body | Best      | N/A          | Varies              | Varies          |
 
-##### Rank Adjective Key
+#### Rank Adjective Key
 
 | **Numerical Rank** | **Generic Adjective** | **LoS Adjective** | **Movement Adjective** | **Combat Strength Adjective** | **Hangar Size Adjective** |
 |:------------------:|:---------------------:|:-----------------:|:----------------------:|:-----------------------------:|:-------------------------:|
@@ -80,7 +94,7 @@ Comparison of Classes' Relative Strengths and Weaknesses.
 | 7                  | Worst                 | Shortest          | Slowest                | Non-Combatant                 | No Hangar                 |
 
 
-##### Matchup Bonuses & Resistances
+#### Matchup Bonuses & Resistances
 Row attacking Column: empty cells show normal (1x) damage, N/A cells show total resistance (0x) damage.
 
 | Row Vs. Column      | Scout | Bomber | Fighter | Frigate | Carrier | Cruiser | Dreadnought | Battleship | Cosmic Installation |
@@ -97,13 +111,12 @@ Row attacking Column: empty cells show normal (1x) damage, N/A cells show total 
 
 
 ### Coalitions
-Coalitions are loose alliances between two or more players, called Coalition Members. Coalitions can transfer Colonies between Members, conduct diplomacy with and wage on other players and Coalitions. Importantly, Members can combine their fleets into Coalition Fleets; A Coalition can control multiple Coalition Fleets, and Members do not have to contribute to every Coalition Fleet.
-
-Any action taken by the Coalition (excluding Members adding/removing their ships to/from Coalition Fleets) must be decided on via vote. 
+Coalitions are loose alliances between two or more players, called Coalition Members. Coalitions can transfer Colonies between Members, conduct diplomacy with and wage on other players and Coalitions. Importantly, Members can combine their fleets into Coalition Fleets; A Coalition can control multiple Coalition Fleets, and Members do not have to contribute to every Coalition Fleet. Any action taken by the Coalition (excluding Members adding/removing their ships to/from Coalition Fleets) must be decided on via vote. 
 
 #### Coalition Voting
-The number of votes a player has is decided by the following factors:
-A total of 50 votes are available _for each Coalition Fleet operated by the Coalition_, divided across the following categories:
+Each player in the Coalition receives a baseline of 1 vote for simply being in the coalition. Players receive additional votes according to the following factors:
+
+-> A total of 50 additional votes are available _for each Coalition Fleet operated by the Coalition_, divided across the following categories:
 * Number of Small Ships contributed, as a percentage of the total number of Small Ships in the fleet
 * Total Combat Strength of contributed Small Ships, as a percentage of the total Combat Strength of the fleet's Small Ships
 * Number of Large Ships contributed, as a percentage of the total number of Large Ships in the fleet
@@ -111,37 +124,36 @@ A total of 50 votes are available _for each Coalition Fleet operated by the Coal
 * Number of Support Ships contributed, as a percentage of the total number of Support Ships in the fleet
 
 The number of votes a player receives per category is as follows:
-        No  Contribution:  0 votes
-( 0%,  10%] Contribution:  1 vote
-(10%,  20%] Contribution:  2 votes
-(20%,  30%] Contribution:  3 votes
-(30%,  40%] Contribution:  4 votes
-(40%,  60%) Contribution:  5 votes
-[60%,  70%) Contribution:  6 votes
-[70%,  80%) Contribution:  7 votes
-[80%,  90%) Contribution:  8 votes
-[90%, 100%) Contribution:  9 votes
-      100%  Contribution: 10 votes
-Algorithm:
-`n_votes = contribution_percentage >= 50 ? floor(contribution_percentage / 10) : ceil(contribution_percentage / 10)`
 
-Additionally, a player receives an additional 2 votes for each category they have a 100% contribution (e.g. they are the only contributor in that category). Finally, each player in the Coalition receives a baseline of 1 vote for simply being the the coalition.
+             No  Contribution:  0 votes
+     ( 0%,  10%] Contribution:  1 vote
+     (10%,  20%] Contribution:  2 votes
+     (20%,  30%] Contribution:  3 votes
+     (30%,  40%] Contribution:  4 votes
+     (40%,  60%) Contribution:  5 votes
+     [60%,  70%) Contribution:  6 votes
+     [70%,  80%) Contribution:  7 votes
+     [80%,  90%) Contribution:  8 votes
+     [90%, 100%) Contribution:  9 votes
+           100%  Contribution: 10 votes
+
+
+Algorithm:
+
+    n_votes = contribution_percentage >= 50 ? floor(contribution_percentage / 10) : ceil(contribution_percentage / 10)
+
+-> Players receives a bonus additional vote for each of the above categories where they have a 100% contribution (e.g. they are the sole contributor in that category) per Coalition Fleet.
 
 #### Coalitions Fleets
 Members of a Coalition can combine their fleets into Coalition Fleets. All players in the Coalition vote on all actions the combined fleet will do; whether traveling, invading, scouting, or disbanding, etc. a majority vote is needed for the coalition fleet to do anything. In the event of a stalemate, a Coalition Fleet will do nothing unless the fleet is under attack. In that case, the fleet will fight to the death unless a vote to retreat wins a majority.
 
+
 ### Progression
 Players start with a single planet(their **homeworld** or capital). By researching new technologies and expanding their facilities, players will be able to extend farther and farther beyond their neighboring planets and home system. Starting with an initial fleet of a scout and a one colony ship, players must colonize a nearby planet and begin their research.
+
 
 ### Cosmic Installations
 #### Jump Gates
 Players can construct massive Jump Gates, to move entire fleets quickly over long distances. A Jump Gate is required at both the source and destination of a jump. To travel using Jump Gates, players must have LoS to both the source and destination gates. Any gate can be a destination gate, as long as the player has line of sight to it, but gates can only act as source for its owner and any coalitions the owner is part of. Gates can be captured like planets. Jump Gates are constructed by Engineering ships.
 
-### Dual-layer Map
-Dual-layer grid layout; System Layer (inner grid), Galactic Map Layer (outer grid).
-#### System Layer
-Map is zoomed in on one Galactic Map tile to show a single system of star(s) and its orbiting planet(s) or empty space. Planet colonization and management is done from this layer, as well as space combat. Due to the inherent movement and rotation in a solar system, this layer will not be a typical grid of polygons.
-#### Galactic Map Layer
-Map is a broad grid of systems, empty space, and cosmic fleets. Inter-system trade, Empire-scale management, and  inter-system cosmic fleet movement is conducted on this layer. Jump gates are built here as well.
 - - -
-
